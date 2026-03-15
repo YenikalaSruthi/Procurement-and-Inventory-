@@ -1,0 +1,192 @@
+<mvc:View
+    controllerName="com.sapui5.project2.controller.Inventory"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+<Page id="_IDGenPage3" title="Inventory Dashboard">
+
+    <content>
+
+        <!-- MAIN CONTAINER TO CENTER EVERYTHING -->
+        <VBox width="100%" alignItems="Center">
+
+            <VBox width="97%" class="sapUiMediumMargin">
+
+                <!-- ================= PRODUCTS TABLE ================= -->
+                <Title id="_IDGenTitle" text="Products" level="H2" class="sapUiSmallMarginTop"/>
+
+                <Table id="_IDGenTable2" items="{/products}" width="100%" class="sapUiSmallMarginTop">
+                    <columns>
+                        <Column id="_IDGenColumn6">
+                            <Text id="_IDGenText10" text="Product"/>
+                        </Column>
+
+                        <Column id="_IDGenColumn7">
+                            <Text id="_IDGenText11" text="Stock"/>
+                        </Column>
+
+                        <Column id="_IDGenColumn8">
+                            <Text id="_IDGenText12" text="Supplier"/>
+                        </Column>
+
+                        <!-- NEW EDIT COLUMN -->
+                        <Column id="editColumn">
+                            <Text text="Edit Stock"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="_IDGenColumnListItem2">
+                            <cells>
+
+                                <Text id="_IDGenText13" text="{productName}"/>
+
+                                <!-- Editable Stock -->
+                                <Input id="stockInput"
+                                    value="{unitsInStock}"
+                                    width="80px"/>
+
+                                <Text id="_IDGenText15" text="{supplierId}"/>
+
+                                <!-- Update Button -->
+                                <Button
+                                    text="Update"
+                                    type="Emphasized"
+                                    press="onUpdateStock"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <!-- ================= SUPPLIERS TABLE ================= -->
+                <Title id="_IDGenTitle1" text="Suppliers" level="H2" class="sapUiMediumMarginTop"/>
+
+                <Table id="_IDGenTable3" items="{/suppliers}" width="100%">
+                    <columns>
+
+                        <Column id="_IDGenColumn9">
+                            <Text id="_IDGenText16" text="Supplier ID"/>
+                        </Column>
+
+                        <Column id="_IDGenColumn10">
+                            <Text id="_IDGenText17" text="Company"/>
+                        </Column>
+
+                        <Column id="_IDGenColumn11">
+                            <Text id="_IDGenText18" text="Location"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="_IDGenColumnListItem3">
+                            <cells>
+
+                                <Text id="_IDGenText19" text="{supplierId}"/>
+                                <Text id="_IDGenText20" text="{companyName}"/>
+                                <Text id="_IDGenText21" text="{location}"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <!-- ================= PRODUCT STOCK CHART ================= -->
+                <Title id="_IDGenTitle2" text="Product Stock Chart" level="H2" class="sapUiMediumMarginTop"/>
+
+                <viz:VizFrame id="_IDGenVizFrame" vizType="column" width="100%" height="400px">
+
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset id="_IDGenFlattenedDataset" data="{/products}">
+                            <viz.data:dimensions>
+                                <viz.data:DimensionDefinition
+                                    id="_IDGenDimensionDefinition"
+                                    name="Product"
+                                    value="{productName}" />
+                            </viz.data:dimensions>
+
+                            <viz.data:measures>
+                                <viz.data:MeasureDefinition
+                                    id="_IDGenMeasureDefinition"
+                                    name="Stock"
+                                    value="{unitsInStock}" />
+                            </viz.data:measures>
+
+                        </viz.data:FlattenedDataset>
+                    </viz:dataset>
+
+                    <viz:feeds>
+                        <viz.feeds:FeedItem
+                            id="_IDGenFeedItem"
+                            uid="valueAxis"
+                            type="Measure"
+                            values="Stock"/>
+
+                        <viz.feeds:FeedItem
+                            id="_IDGenFeedItem1"
+                            uid="categoryAxis"
+                            type="Dimension"
+                            values="Product"/>
+                    </viz:feeds>
+
+                </viz:VizFrame>
+
+                <!-- ================= SUPPLIER COUNT CHART ================= -->
+                <Title id="_IDGenTitle3" text="Supplier Distribution" level="H2" class="sapUiMediumMarginTop"/>
+
+                <viz:VizFrame id="_IDGenVizFrame1" vizType="pie" width="100%" height="400px">
+
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset id="_IDGenFlattenedDataset1" data="{/suppliers}">
+                            <viz.data:dimensions>
+
+                                <viz.data:DimensionDefinition
+                                    id="_IDGenDimensionDefinition1"
+                                    name="Company"
+                                    value="{companyName}" />
+
+                            </viz.data:dimensions>
+
+                            <viz.data:measures>
+
+                                <viz.data:MeasureDefinition
+                                    id="_IDGenMeasureDefinition1"
+                                    name="Count"
+                                    value="{supplierId}" />
+
+                            </viz.data:measures>
+
+                        </viz.data:FlattenedDataset>
+                    </viz:dataset>
+
+                    <viz:feeds>
+
+                        <viz.feeds:FeedItem
+                            id="_IDGenFeedItem2"
+                            uid="size"
+                            type="Measure"
+                            values="Count"/>
+
+                        <viz.feeds:FeedItem
+                            id="_IDGenFeedItem3"
+                            uid="color"
+                            type="Dimension"
+                            values="Company"/>
+
+                    </viz:feeds>
+
+                </viz:VizFrame>
+
+            </VBox>
+
+        </VBox>
+
+    </content>
+
+</Page>
+</mvc:View>

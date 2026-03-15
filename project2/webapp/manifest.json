@@ -1,0 +1,110 @@
+{
+"_version": "1.82.0",
+"sap.app": {
+"id": "com.sapui5.project2",
+"type": "application",
+"i18n": "i18n/i18n.properties",
+"applicationVersion": {
+"version": "0.0.1"
+},
+"title": "{{appTitle}}",
+"description": "{{appDescription}}",
+"resources": "resources.json"
+},
+
+"sap.ui": {
+"technology": "UI5",
+"deviceTypes": {
+"desktop": true,
+"tablet": true,
+"phone": true
+}
+},
+
+"sap.ui5": {
+
+"flexEnabled": false,
+
+"dependencies": {
+  "minUI5Version": "1.145.0",
+  "libs": {
+    "sap.m": {},
+    "sap.ui.core": {},
+    "sap.viz": {},
+    "sap.ui.layout": {}
+  }
+},
+
+"contentDensities": {
+  "compact": true,
+  "cozy": true
+},
+
+"models": {
+  "i18n": {
+    "type": "sap.ui.model.resource.ResourceModel",
+    "settings": {
+      "bundleName": "com.sapui5.project2.i18n.i18n"
+    }
+  }
+},
+
+"routing": {
+  "config": {
+    "routerClass": "sap.m.routing.Router",
+    "controlAggregation": "pages",
+    "controlId": "app",
+    "viewType": "XML",
+    "viewPath": "com.sapui5.project2.view",
+    "transition": "slide",
+    "async": true
+  },
+
+  "routes": [
+    {
+      "name": "Product",
+      "pattern": "",
+      "target": "Product"
+    },
+    {
+      "name": "Supplier",
+      "pattern": "supplier",
+      "target": "Supplier"
+    },
+    {
+      "name": "Inventory",
+      "pattern": "inventory",
+      "target": "Inventory"
+    }
+  ],
+
+  "targets": {
+
+    "Product": {
+      "viewName": "Product",
+      "viewId": "Product"
+    },
+
+    "Supplier": {
+      "viewName": "Supplier",
+      "viewId": "Supplier"
+    },
+
+    "Inventory": {
+      "viewName": "Inventory",
+      "viewId": "Inventory"
+    }
+
+  }
+},
+
+"rootView": {
+  "viewName": "com.sapui5.project2.view.App",
+  "type": "XML",
+  "id": "app",
+  "async": true
+}
+
+
+}
+}

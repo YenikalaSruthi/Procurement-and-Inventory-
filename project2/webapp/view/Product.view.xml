@@ -1,0 +1,109 @@
+<mvc:View
+    controllerName="com.sapui5.project2.controller.Product"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+<Page title="Product Management">
+
+<headerContent>
+    <Button
+        text="Go to Suppliers"
+        type="Emphasized"
+        press="onNavSupplier"/>
+</headerContent>
+
+<content>
+
+<VBox width="400px" class="sapUiMediumMargin">
+
+<!-- Product ID -->
+<Label text="Product ID" required="true"/>
+<Input
+    id="productId"
+    value="{/newProduct/productId}"
+    liveChange="onValidateProductId"
+    placeholder="Product ID"/>
+
+<!-- Product Name -->
+<Label text="Product Name" required="true"/>
+<Input
+    id="productName"
+    value="{/newProduct/productName}"
+    liveChange="onValidateProductName"
+    placeholder="Product Name"/>
+
+<!-- Supplier ID -->
+<Label text="Supplier ID" required="true"/>
+<Input
+    id="supplierId1"
+    value="{/newProduct/supplierId}"
+    liveChange="onValidateSupplierId"
+    placeholder="Supplier ID"/>
+
+<!-- Unit Price -->
+<Label text="Unit Price" required="true"/>
+<Input
+    id="unitPrice"
+    value="{/newProduct/unitPrice}"
+    type="Number"
+    liveChange="onValidatePrice"
+    placeholder="Unit Price"/>
+
+<!-- Units In Stock -->
+<Label text="Units In Stock" required="true"/>
+<Input
+    id="unitsInStock"
+    value="{/newProduct/unitsInStock}"
+    type="Number"
+    liveChange="onValidateStock"
+    placeholder="Stock Quantity"/>
+
+<!-- Units On Order -->
+<Label text="Units On Order"/>
+<Input
+    id="unitsOnOrder"
+    value="{/newProduct/unitsOnOrder}"
+    type="Number"
+    liveChange="onValidateOrder"
+    placeholder="Units On Order"/>
+
+<Button
+    text="Add Product"
+    type="Accept"
+    press="onAddProduct"
+    class="sapUiSmallMarginTop"/>
+
+</VBox>
+
+<!-- PRODUCT TABLE -->
+
+<VBox width="95%" class="sapUiMediumMarginTop">
+
+<Table items="{/products}">
+
+<columns>
+<Column><Text text="Product ID"/></Column>
+<Column><Text text="Product Name"/></Column>
+<Column><Text text="Supplier ID"/></Column>
+<Column><Text text="Stock"/></Column>
+</columns>
+
+<items>
+<ColumnListItem>
+<cells>
+<Text text="{productId}"/>
+<Text text="{productName}"/>
+<Text text="{supplierId}"/>
+<Text text="{unitsInStock}"/>
+</cells>
+</ColumnListItem>
+</items>
+
+</Table>
+
+</VBox>
+
+</content>
+
+</Page>
+</mvc:View>

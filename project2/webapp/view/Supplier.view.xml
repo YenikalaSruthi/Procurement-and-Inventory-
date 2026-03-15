@@ -1,0 +1,154 @@
+<mvc:View
+    controllerName="com.sapui5.project2.controller.Supplier"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+<Page title="Supplier Management">
+
+    <headerContent>
+        <Button
+            text="Go to Inventory"
+            type="Emphasized"
+            press="onNavInventory"/>
+    </headerContent>
+
+    <content>
+
+    <VBox width="400px" class="sapUiMediumMargin">
+
+        <!-- Supplier ID -->
+        <Label text="Supplier ID" required="true"/>
+        <Input
+            id="supplierId"
+            value="{/newSupplier/supplierId}"
+            liveChange="onValidateSupplierId"
+            placeholder="Supplier ID"/>
+
+        <!-- Supplier Name -->
+        <Label text="Supplier Name" required="true"/>
+        <Input
+            id="supplierName"
+            value="{/newSupplier/supplierName}"
+            liveChange="onValidateSupplierName"
+            placeholder="Supplier Name"/>
+
+        <!-- Contact Name -->
+        <Label text="Contact Name" required="true"/>
+        <Input
+            id="contactName"
+            value="{/newSupplier/contactName}"
+            liveChange="onValidateContactName"
+            placeholder="Contact Name"/>
+
+        <!-- City -->
+        <Label text="City" required="true"/>
+        <Input
+            id="city"
+            value="{/newSupplier/city}"
+            liveChange="onValidateCity"
+            placeholder="City"/>
+
+        <!-- Country -->
+        <Label text="Country" required="true"/>
+        <Input
+            id="country"
+            value="{/newSupplier/country}"
+            liveChange="onValidateCountry"
+            placeholder="Country"/>
+
+        <!-- Phone (OTP trigger) -->
+        <Label text="Phone Number" required="true"/>
+        <HBox>
+            <Input
+                id="phone"
+                value="{/newSupplier/phone}"
+                liveChange="onValidatePhone"
+                placeholder="+91XXXXXXXXXX"
+                width="70%"/>
+            <Button
+                text="Send OTP"
+                type="Emphasized"
+                press="onSendOtp"
+                class="sapUiSmallMarginBegin"
+                enabled="{/otpSendEnabled}"/>
+        </HBox>
+
+        <!-- OTP Input (hidden until OTP sent) -->
+        <VBox visible="{/otpSectionVisible}">
+            <Label text="Enter OTP" required="true"/>
+            <HBox>
+                <Input
+                    id="otpInput"
+                    value="{/enteredOtp}"
+                    placeholder="Enter 6-digit OTP"
+                    maxLength="6"
+                    width="70%"/>
+                <Button
+                    text="Verify OTP"
+                    type="Accept"
+                    press="onVerifyOtp"
+                    class="sapUiSmallMarginBegin"/>
+            </HBox>
+            <Text
+                text="{/otpTimerText}"
+                class="sapUiTinyMarginTop"/>
+            <Button
+                text="Resend OTP"
+                type="Ghost"
+                press="onResendOtp"
+                visible="{/resendVisible}"
+                class="sapUiTinyMarginTop"/>
+        </VBox>
+
+        <!-- Verified badge -->
+        <HBox visible="{/phoneVerified}" class="sapUiTinyMarginTop">
+            <core:Icon
+                xmlns:core="sap.ui.core"
+                src="sap-icon://accept"
+                color="Positive"/>
+            <Text text=" Phone Verified" class="sapUiSmallMarginBegin"/>
+        </HBox>
+
+        <Button
+            text="Add Supplier"
+            type="Accept"
+            press="onAddSupplier"
+            class="sapUiSmallMarginTop"/>
+
+    </VBox>
+
+    <!-- SUPPLIER TABLE -->
+    <VBox width="95%" class="sapUiMediumMarginTop">
+
+        <Table items="{/suppliers}">
+
+            <columns>
+                <Column><Text text="Supplier ID"/></Column>
+                <Column><Text text="Supplier Name"/></Column>
+                <Column><Text text="Contact Name"/></Column>
+                <Column><Text text="City"/></Column>
+                <Column><Text text="Country"/></Column>
+                <Column><Text text="Phone"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{supplierId}"/>
+                        <Text text="{supplierName}"/>
+                        <Text text="{contactName}"/>
+                        <Text text="{city}"/>
+                        <Text text="{country}"/>
+                        <Text text="{phone}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+
+        </Table>
+
+    </VBox>
+
+    </content>
+
+</Page>
+</mvc:View>
